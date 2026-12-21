@@ -37,13 +37,6 @@ namespace MyICSv2._1
         public string ReadingOutput { get; set; }
         public int PortNumber { get; set; }
         public bool AlarmStatus { get; set; } = false;
-        public List<string> NAT = new List<string>()
-        {
-            "169.254.102.3",
-            "169.254.102.20",
-            "169.254.102.22"
-        };
-
         private readonly Device? _device;
         private readonly Action<Device, string>? _onReading;
         private readonly Action<Device>? _onAlarm;
@@ -130,11 +123,6 @@ namespace MyICSv2._1
                                 AlarmStatus = true;
                                 System.Diagnostics.Debug.WriteLine($"Alarm Triggered: {ReadingOutput}°F");                                
                             }
-                            //if (Double.Parse(ReadingOutput) >= 80)
-                            //{
-                            //    AlarmStatus = true;                         
-                            //    System.Diagnostics.Debug.WriteLine($"Alarm Triggered: {ReadingOutput}°F");
-                            //}
 
                             if (_device is not null) _onReading?.Invoke(_device, strData);
                             if (_onAlarm != null && AlarmStatus)

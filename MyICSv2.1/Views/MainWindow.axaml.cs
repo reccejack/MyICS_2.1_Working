@@ -12,6 +12,7 @@ using MyICSv2._1.Models;
 using MyICSv2._1.Data;
 using MyICSv2._1.ViewModels;
 using MyICSv2._1.Migrations;
+using Avalonia.Media;
 
 namespace MyICSv2._1.Views;
 
@@ -29,7 +30,7 @@ public partial class MainWindow : Window
 
             _dbContextFactory = ViewModel._dbFactory;
             await ViewModel.LoadItemsAsync();
-        };
+        };        
     }    
 
     //Add new process EventHandler
@@ -113,6 +114,6 @@ public partial class MainWindow : Window
         }
 
         currentDevice.DeviceConnectionHandler = new ConnectionHandler(currentDevice, (dev, text) => _ = vm.UpdateReading(dev, text), (dev) => _ = vm.UpdateDeviceStatus(dev));        
-        currentDevice.DeviceConnectionHandler.TcpConnection(currentDevice.DeviceAddressIPv4.ToString(), int.Parse(currentDevice.SubProcess));        
+        currentDevice.DeviceConnectionHandler.TcpConnection(currentDevice.DeviceAddressIPv4.ToString(), int.Parse(currentDevice.SubProcess));
     }
 }

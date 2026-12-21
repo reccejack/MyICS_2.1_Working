@@ -12,6 +12,8 @@ using Microsoft.EntityFrameworkCore.Design;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Media;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MyICSv2._1.Models
 {
@@ -61,6 +63,8 @@ namespace MyICSv2._1.Models
         }
         public string DeviceSecurity { get; set; } = "AES256";
         public DateTime DateTime { get; set; } = DateTime.Now;
+
+        
         public Device() { DeviceStatus = "Unknown"; }
 
         public Device(string name)
@@ -69,6 +73,6 @@ namespace MyICSv2._1.Models
         }
 
         // Navigation property for many-to-many relationship with Process
-        public virtual ICollection<IndustryProcess> Processes { get; set; } = new List<IndustryProcess>();                
+        public virtual ICollection<IndustryProcess> Processes { get; set; } = new List<IndustryProcess>();
     }
 }

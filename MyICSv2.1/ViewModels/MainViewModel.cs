@@ -14,6 +14,8 @@ using System.Runtime.CompilerServices;
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.ComponentModel;
+using System.Security.Cryptography.X509Certificates;
+using Avalonia.Media;
 
 namespace MyICSv2._1.ViewModels;
 
